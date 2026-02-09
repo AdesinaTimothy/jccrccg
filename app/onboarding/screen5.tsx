@@ -1,0 +1,93 @@
+import { DecorativeCircles } from "@/components/Decorative";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
+import React from "react";
+import { Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+export default function OnboardingScreen5() {
+  const router = useRouter();
+
+  const handleGetStarted = () => {
+    router.replace("/(auth)/sign-in");
+  };
+
+  return (
+    <View className="flex-1 bg-white">
+      <LinearGradient
+        colors={["#f97316", "#ea580c"]}
+        className="flex-1 overflow-hidden"
+        style={{
+          flex: 1,
+        }}
+      >
+        <DecorativeCircles />
+
+        <SafeAreaView className="flex-1 px-8 pt-16">
+          {/* Icon */}
+          <View className="flex-1 items-center justify-center">
+            <View className="w-[180px] h-[180px] rounded-full items-center justify-center bg-white/15">
+              <View className="w-[140px] h-[140px] rounded-full items-center justify-center bg-white/20">
+                <Ionicons name="school-outline" size={64} color="#fff" />
+              </View>
+            </View>
+          </View>
+
+          {/* Text content */}
+          <View className="flex-1 justify-center items-center pb-10">
+            <Text className="text-[36px] font-extrabold text-white text-center mb-4 tracking-tight leading-[42px]">
+              Test Your{"\n"}Knowledge
+            </Text>
+            <Text className="text-[16px] text-white/85 text-center leading-6 px-3 font-medium">
+              Take interactive quizzes to reinforce what you've learned about
+              kidney care.
+            </Text>
+          </View>
+        </SafeAreaView>
+      </LinearGradient>
+
+      {/* Bottom controls */}
+      <View
+        className="bg-white px-8 pt-5 rounded-t-[30px]"
+        style={{
+          shadowColor: "#000",
+          shadowOffset: { width: 0, height: -4 },
+          shadowOpacity: 0.1,
+          shadowRadius: 12,
+          elevation: 10,
+        }}
+      >
+        <SafeAreaView edges={["bottom"]}>
+          {/* Pagination dots */}
+          <View className="flex-row justify-center items-center gap-2 mb-7">
+            <View className="h-2 w-2 rounded-full bg-slate-300" />
+            <View className="h-2 w-2 rounded-full bg-slate-300" />
+            <View className="h-2 w-2 rounded-full bg-slate-300" />
+            <View className="h-2 w-2 rounded-full bg-slate-300" />
+            <View className="h-2 w-6 rounded-full bg-orange-500" />
+          </View>
+
+          {/* Get Started Button */}
+          <TouchableOpacity
+            onPress={handleGetStarted}
+            className="flex-row items-center justify-center gap-3 bg-orange-500 py-5 rounded-2xl mb-3"
+            activeOpacity={0.8}
+            style={{
+              shadowColor: "#000",
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.2,
+              shadowRadius: 8,
+              elevation: 4,
+            }}
+          >
+            <Text className="text-[18px] text-white font-bold">
+              Get Started
+            </Text>
+            <Ionicons name="checkmark-circle" size={22} color="#fff" />
+          </TouchableOpacity>
+        </SafeAreaView>
+      </View>
+    </View>
+  );
+}
